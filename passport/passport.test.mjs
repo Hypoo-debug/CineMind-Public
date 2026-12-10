@@ -56,10 +56,10 @@ function runTests(core,legacy){
  ok(removed.observations[0].id==="obs2"&&removed.preferences.length===0,"cascade même avec plusieurs preuves");
  throws(()=>assertImport({...removed,preferences:[{...i,at:t3,evidence:["obs2"]}],deleted_ids:["obs1"]},multi),"import ne conserve pas une conclusion dépendante");
  const tomb={...p,deleted_ids:["z","a"]};ok(eq(update(tomb,change(tomb),t2),tomb),"ordre des suppressions conservé sur no-op");
- ok(["Dans mes goûts habituels","Surprends-moi","En territoire inconnu","maximum 4 paires","Ton profil CineMind"].every(s=>p.guide.fallback.includes(s)),"secours contient modes et bornes");
+ ok(["Dans mes goûts habituels","Surprends-moi","En territoire inconnu","Aucun plafond","Ton profil CineMind"].every(s=>p.guide.fallback.includes(s)),"secours contient modes et bornes");
  if(legacy){
    const saved=JSON.stringify(legacy);const migrated=migrate(legacy,t3);
-   ok(validateRecognized(legacy)==="legacy","ancien bloc reconnu");
+   ok(["legacy","v04"].includes(validateRecognized(legacy)),"ancien bloc reconnu");
    throws(()=>validate(legacy),"ancien bloc exige migration");
    throws(()=>assertImport(legacy),"import historique non implicite");
    ok(validate(migrated)&&migrated.revision===legacy.revision+1&&migrated.updated_at===t3,"migration explicite");
@@ -77,7 +77,9 @@ function runTests(core,legacy){
  return {passed:done.length,tests:done,fixture:modes};
 }
 // Optional historical fixture: local path only, never included in the public package.
-const legacy = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : undefined;
+import { passport as v04 } from './v0.4/passport.mjs';
+const oldFixture = v04.create('fictional-v04-profile','2026-12-10T08:00:00Z');
+const legacy = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : oldFixture;
 const result = runTests(passport, legacy);
 for (const name of result.tests) console.log('OK '+name);
 console.log(result.passed+' assertions réussies'+(legacy?' (avec fixture historique)':' (sans fixture historique)'));

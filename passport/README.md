@@ -1,6 +1,6 @@
-# Passeport CineMind V0.4 — outils de référence
+# Passeport CineMind V0.6 (R6) — outils de référence
 
-Le [guide](../versions/0.4/GUIDE.md), l'[interface](../versions/0.4/INTERFACE.md) et le [contrat du passeport](../versions/0.4/PASSPORT.md) définissent l'expérience et la conservation des données. Le module et le CLI sont des références techniques locales, sans dépendance tierce ni appel réseau. L'utilisateur n'a pas à installer Node.js si son IA sait générer et valider le fichier elle-même.
+Le [guide](../versions/0.6/GUIDE.md), l'[interface](../versions/0.6/INTERFACE.md) et le [contrat du passeport](../versions/0.6/PASSPORT.md) définissent l'expérience et la conservation des données. Le module et le CLI sont des références techniques locales, sans dépendance tierce ni appel réseau. L'utilisateur n'a pas à installer Node.js si son IA sait générer et valider le fichier elle-même.
 
 ## Utilisation locale facultative
 
@@ -15,7 +15,7 @@ node passport-cli.mjs import nouveau.json ancien.json
 node passport-cli.mjs migrate ancien.json nouveau.json
 ```
 
-Pour une migration, un troisième argument facultatif indique la dernière copie connue : `node passport-cli.mjs migrate ancien.json nouveau.json dernier-connu.json`. L'opération est explicite et ne modifie jamais sa source. Fournir la dernière révision connue permet de refuser un fichier obsolète avant conversion. Le CLI utilise l'heure UTC de la machine ; vérifier l'horloge si une date antérieure est refusée.
+Le module courant crée et valide V0.6, schéma 1. Les blocs V0.4 publics et historiques exacts sont reconnus par `validateRecognized` ; `migrate` les convertit explicitement et conserve les données. Les outils V0.4 originaux sont archivés dans [v0.4/](v0.4/README.md). Pour une migration, un troisième argument facultatif indique la dernière copie connue : `node passport-cli.mjs migrate ancien.json nouveau.json dernier-connu.json`. L'opération est explicite et ne modifie jamais sa source. Fournir la dernière révision connue permet de refuser un fichier obsolète avant conversion. Le CLI utilise l'heure UTC de la machine ; vérifier l'horloge si une date antérieure est refusée.
 
 Le fichier changement contient exactement expected_revision, observations, preferences, delete_ids. Voir example.json pour une structure fictive complète. Le module expose create, validate, validateRecognized, update, assertImport, migrate, filename et serialize. Les opérations sont locales ; aucune mémoire globale n'est maintenue par l'outil. L'agent doit respecter les choix de séance, les contraintes et la politique de nouveauté du guide.
 
@@ -23,7 +23,7 @@ Le CLI refuse d'écraser une destination existante. Il crée un fichier temporai
 
 ## Vérifications
 
-La commande de test publique exécute les assertions du cœur et les tests d'intégration sur des fichiers fictifs temporaires. Sur Linux, 39 assertions du cœur et 20 assertions fichiers ont réussi ; avec une fixture fictive du prototype historique conservée séparément, 52 + 24 ont réussi. Les cas POSIX (permissions et lien symbolique) sont conditionnels selon la plateforme. La suite avec fixture historique s'exécute en passant son chemin comme argument au script de test. Cette fixture n'est pas distribuée ici. L'exemple public est fictif.
+La commande de test publique exécute les assertions du cœur et les tests d'intégration sur des fichiers fictifs temporaires ; par défaut elle inclut une fixture V0.4 fictive. Une fixture historique privée peut être fournie explicitement en argument. Les cas POSIX sont conditionnels selon la plateforme. Le fichier example.json est fictif. L'annexe Python dans le guide est autonome et ne nécessite aucun accès réseau.
 
 ## Limites
 
