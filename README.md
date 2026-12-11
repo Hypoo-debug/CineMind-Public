@@ -1,6 +1,6 @@
 # CineMind
 
-CineMind est un protocole expérimental de recommandation cinématographique à utiliser avec une IA conversationnelle. Il apprend progressivement ce que tu apprécies, sans enfermer tes découvertes dans tes habitudes.
+CineMind est un protocole expérimental de recommandation cinématographique à utiliser avec une IA conversationnelle. Il cherche un film adapté à ton envie du moment en s'appuyant sur tes réponses et sur des comparaisons ciblées.
 
 ## Commencer
 
@@ -8,29 +8,37 @@ Envoie cette adresse à ton IA et demande-lui de lancer CineMind :
 
 https://github.com/Hypoo-debug/CineMind-Public/blob/main/GUIDE.md
 
-Aucun compte CineMind, historique IMDb ou logiciel supplémentaire n'est requis. L'IA doit pouvoir lire le guide ; si elle ne peut pas ouvrir le lien, transmets-lui le texte du [guide versionné](versions/0.6/GUIDE.md).
+Si ton IA ne peut pas ouvrir le lien, copie le texte du [guide autonome V1.0](versions/1.0/GUIDE.md) dans une nouvelle conversation et demande « Lance CineMind. ». Aucun compte CineMind, logiciel supplémentaire ou historique IMDb n'est requis.
 
 ## Ton expérience
 
-- Décris ton envie du moment, compare éventuellement quelques films et découvre une proposition.
-- Si CineMind connaît déjà tes goûts, choisis si tu veux rester dans tes habitudes, être surpris à partir de tes goûts ou explorer un territoire inconnu.
-- Garde ton passeport JSON si tu souhaites retrouver tes acquis : transmets-le à une nouvelle conversation pour reprendre, lorsque l'IA dispose des capacités nécessaires. Le téléchargement reste facultatif. Un nouveau passeport V0.6 pointe directement vers R6 ; si tu possèdes un passeport V0.4, envoie-le avec l'entrée publique une fois pour autoriser sa migration sans perte. [Ancienne version V0.4](versions/0.4/GUIDE.md) conservée.
+- Choisis ton envie du moment et, si utile, une période et ton niveau de connaissance du genre.
+- Donne ton avis sur quelques films ou compare des expériences. Une précision libre facultative permet de nuancer les réponses de la liste.
+- CineMind privilégie une confrontation utile et propose directement un film dès que les informations suffisent, dans la limite de six sollicitations d'acquisition et trois nouvelles recommandations. Ces nombres sont des plafonds, pas des objectifs.
+- L'envie actuelle prime sur les goûts passés. Tu peux corriger, passer ou arrêter.
 
-Ne publie jamais ton passeport dans ce dépôt, une issue ou une pull request. Il peut contenir des informations personnelles sur tes goûts. Il n'existe pas de serveur CineMind chargé de stocker ou de synchroniser les profils ; l'hôte IA peut appliquer ses propres règles de conservation. Tu peux demander la consultation, la correction et la suppression d'informations du passeport, sans que cela efface automatiquement tes anciennes copies ou les données conservées par l'hôte.
+## Versions et confidentialité
+
+La V1.0 expérimentale utilise le guide R6-SL (séance linéaire), dont le texte est conservé à l'identique. Elle ne demande ni passeport, ni import, ni sauvegarde de profil, ni reprise automatique d'une conversation. Les informations données pendant la séance servent à la recherche de cette séance.
+
+Les anciennes versions et les outils de passeport restent accessibles séparément. Si tu souhaites reprendre un passeport V0.6, utilise explicitement l'[ancien guide V0.6](versions/0.6/GUIDE.md) ; pour V0.4, consulte son [guide historique](versions/0.4/GUIDE.md) ou les instructions de migration V0.6. La V1.0 n'importe pas et ne migre pas les passeports.
+
+Ne publie pas tes données personnelles ou ton passeport dans ce dépôt, une issue ou une pull request. Il n'existe pas de serveur CineMind chargé de stocker ou de synchroniser les profils. L'hôte IA applique ses propres règles de conservation ; le guide ne peut pas garantir l'effacement des données de cet hôte.
 
 ## Documentation
 
-- [Guide V0.6 (R6)](versions/0.6/GUIDE.md) : parcours conversationnel.
-- [Interface](versions/0.6/INTERFACE.md) : présentation et secours textuel.
-- [Passeport](versions/0.6/PASSPORT.md) : conservation et compatibilité.
-- [Outils locaux facultatifs](passport/README.md) : module et CLI de référence, tests fictifs.
+- [Guide V1.0 expérimental](versions/1.0/GUIDE.md) : parcours actuel.
+- [Guide V0.6 (R6)](versions/0.6/GUIDE.md), [interface historique](versions/0.6/INTERFACE.md), [passeport historique](versions/0.6/PASSPORT.md) et [outils locaux facultatifs](passport/README.md).
+- [Guide V0.4 historique](versions/0.4/GUIDE.md).
 - [Version](VERSION).
 
 ## Statut
 
-V0.6 (R6) expérimentale. Le guide ajoute assimilation préalable, synthèse cumulative, confrontations adaptatives, convivialité et période, sans plafond d'interactions. Des essais exploratoires ont montré une reprise entre conversations avec le passeport V0.4 ; la migration et la reprise par le bloc V0.6 doivent encore être qualifiées sur les hôtes réels. Les tests techniques ne prouvent pas que chaque IA respecte le protocole. La fidélité des trois modes et la satisfaction après visionnage restent à évaluer. Les boutons, images, accès au guide et fichiers dépendent des capacités de l'hôte ; le texte libre est prévu comme secours. CineMind ne garantit ni une satisfaction après visionnage ni une amélioration mesurée par rapport aux recommandations ordinaires.
+V1.0 expérimentale, issue du candidat R6-SL corrigé. Des essais exploratoires ont montré une première recommandation sans confirmation intermédiaire, une confrontation orientée vers l'envie actuelle et la présence du champ de précision facultatif. Un autre parcours orienté vers un public moins familier du genre a été rapporté comme concluant. Ces observations ne constituent pas une qualification générale : le traitement de toutes les corrections, la reproductibilité entre hôtes, l'endurance du parcours complet, le coût de raisonnement et la satisfaction après visionnage restent à établir.
 
-Aucun profil réel n'est fourni dans ce dépôt. Le fichier example.json est fictif.
+L'accès au guide, les contrôles interactifs, les affiches et les recherches dépendent des capacités de l'IA utilisée ; un équivalent textuel est prévu. CineMind ne garantit ni la satisfaction après visionnage ni une amélioration mesurée par rapport aux recommandations ordinaires.
+
+Aucun profil réel n'est fourni dans ce dépôt. Les exemples de passeport historiques sont fictifs.
 
 ## Droits de réutilisation
 
